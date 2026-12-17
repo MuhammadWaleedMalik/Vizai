@@ -1,43 +1,30 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-interface AuthContextType {
-  isAuthenticated: boolean;
-  login: (email: string, password: string) => boolean;
-  logout: () => void;
-}
+type AdminState = {isAuthenticated: boolean; logout: () => void};
+const AuthContext = createContext<AdminState | undefined>(undefined);
 
-const AuthContext = createContext<AuthContextType | null>(null);
+export function AuthProvider({children}: {children: ReactNode}) {
+  const [isAuthenticated, setAuthenticated] = useState<boolean | null>(null);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return localStorage.getItem('vizai_admin_auth') === 'true';
-  });
+  useEffect(() => {
+    let current = true;
+    fetch('/api/site/session').then(response => response.json())
+      .then(data => { if (current) setAuthenticated(data.user?.role === 'admin'); })
+      .catch(() => { if (current) setAuthenticated(false); });
+    return () => { current = false; };
+  }, []);
 
-  const login = (email: string, password: string): boolean => {
-    const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
-    const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD;
-    if (email === adminEmail && password === adminPassword) {
-      setIsAuthenticated(true);
-      localStorage.setItem('vizai_admin_auth', 'true');
-      return true;
-    }
-    return false;
-  };
+  async function logout() {
+    const result = await fetch('/api/site/logout',{method:'POST'});
+    if (result.ok) setAuthenticated(false);
+  }
 
-  const logout = () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem('vizai_admin_auth');
-  };
-
-  return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  if (isAuthenticated === null) return <p>Checking session…</p>;
+  return <AuthContext.Provider value={{isAuthenticated,logout}}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-  return ctx;
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used inside AuthProvider');
+  return context;
 }

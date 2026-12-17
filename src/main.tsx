@@ -6,17 +6,17 @@ import ProtectedRoute from './components/ProtectedRoute';
 import './index.css';
 
 // Main website pages
-import HomePage from './pages/HomePage';
-import ProvidersPage from './pages/ProvidersPage';
-import LifeSciencesPage from './pages/LifeSciencesPage';
-import CustomersPage from './pages/CustomersPage';
-import ClinicalResearchPage from './pages/ClinicalResearchPage';
-import ResourcesPage from './pages/ResourcesPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
+import HomePage from './views/HomePage';
+import ProvidersPage from './views/ProvidersPage';
+import LifeSciencesPage from './views/LifeSciencesPage';
+import CustomersPage from './views/CustomersPage';
+import ClinicalResearchPage from './views/ClinicalResearchPage';
+import ResourcesPage from './views/ResourcesPage';
+import AboutPage from './views/AboutPage';
+import ContactPage from './views/ContactPage';
 
 // Admin pages
-import LoginPage from './pages/LoginPage';
+import LoginPage from './views/LoginPage';
 import AdminDashboard from './admin/AdminDashboard';
 
 createRoot(document.getElementById('root')!).render(

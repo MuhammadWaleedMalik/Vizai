@@ -110,22 +110,22 @@ export default function ContactPage() {
                         <div>
                             <h2 className="text-2xl font-bold text-gray-800 mb-6">Get in Touch</h2>
                             <div className="space-y-4">
-                                <a href="mailto:contact@viz.ai" className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-yellow-50 transition group">
+                                <a href="mailto:macehpdmai@info.com" className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-yellow-50 transition group">
                                     <div className="w-10 h-10 bg-[#1a1555] rounded-xl flex items-center justify-center flex-shrink-0">
                                         <Mail size={18} className="text-yellow-400" />
                                     </div>
                                     <div>
                                         <p className="text-xs text-gray-400 font-medium">Email us at</p>
-                                        <p className="text-gray-800 font-semibold group-hover:text-yellow-600 transition">contact@viz.ai</p>
+                                        <p className="text-gray-800 font-semibold group-hover:text-yellow-600 transition">macehpdmai@info.com</p>
                                     </div>
                                 </a>
-                                <a href="tel:+14155551234" className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-yellow-50 transition group">
+                                <a href="tel:12345678" className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-yellow-50 transition group">
                                     <div className="w-10 h-10 bg-[#1a1555] rounded-xl flex items-center justify-center flex-shrink-0">
                                         <Phone size={18} className="text-yellow-400" />
                                     </div>
                                     <div>
                                         <p className="text-xs text-gray-400 font-medium">Call us at</p>
-                                        <p className="text-gray-800 font-semibold group-hover:text-yellow-600 transition">+1 (415) 555-1234</p>
+                                        <p className="text-gray-800 font-semibold group-hover:text-yellow-600 transition">12345678</p>
                                     </div>
                                 </a>
                             </div>
